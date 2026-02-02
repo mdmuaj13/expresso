@@ -5,7 +5,6 @@ import {
   CreateDateColumn,
   UpdateDateColumn,
 } from 'typeorm';
-import { IsEmail, IsNotEmpty, Length } from 'class-validator';
 
 @Entity('users')
 export class User {
@@ -13,18 +12,20 @@ export class User {
   id!: string;
 
   @Column({ type: 'varchar', length: 100 })
-  @IsNotEmpty({ message: 'Name is required' })
-  @Length(2, 100, { message: 'Name must be between 2 and 100 characters' })
   name!: string;
 
   @Column({ type: 'varchar', length: 255, unique: true })
-  @IsNotEmpty({ message: 'Email is required' })
-  @IsEmail({}, { message: 'Invalid email format' })
   email!: string;
 
-  @CreateDateColumn({ name: 'created_at' })
+  @Column({ type: 'varchar', length: 255, select: false })
+  password!: string;
+
+  @Column({ type: 'varchar', length: 20, default: 'user' })
+  role!: string; // 'admin' | 'user'
+
+  @CreateDateColumn()
   createdAt!: Date;
 
-  @UpdateDateColumn({ name: 'updated_at' })
+  @UpdateDateColumn()
   updatedAt!: Date;
 }
